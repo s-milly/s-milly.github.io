@@ -297,12 +297,15 @@
   const pretty = n => n.replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
 
   function cardHTML(p) {
+    if (p.soon) p = { ...p, cta: p.cta || "Link coming soon", stars: 0, updated: "" };
     const stats = [
       p.stars ? `<span>★ ${p.stars}</span>` : "",
       p.updated ? `<span>Updated ${month(p.updated)}</span>` : "",
       `<span>${esc(p.cta || "View on GitHub →")}</span>`
     ].join("");
-    return `<li><a class="card" href="${esc(p.url)}" target="_blank" rel="noopener" data-pitch>
+    // soon: a project without a public link yet, shown as a plain card that isn't clickable.
+    const open = p.soon ? `<div class="card card--soon">` : `<a class="card" href="${esc(p.url)}" target="_blank" rel="noopener" data-pitch>`;
+    return `<li>${open}
       <span class="card__stamp" aria-hidden="true">Strike</span>
       ${p.image ? `<div class="card__shot"><img src="${esc(p.image)}" alt="" width="960" height="600" loading="lazy" decoding="async"></div>` : ""}
       <div class="card__body">
@@ -311,7 +314,7 @@
         ${p.description ? `<p>${esc(p.description)}</p>` : ""}
       </div>
       <div class="card__stats">${stats}</div>
-    </a></li>`;
+    ${p.soon ? "</div>" : "</a>"}</li>`;
   }
   const emptyHTML = n => Array.from({ length: n }, () => `<li><div class="card card--empty">
       <h3>In the bullpen</h3><p>New work lands here as it ships.</p></div></li>`).join("");

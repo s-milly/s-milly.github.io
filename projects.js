@@ -11,12 +11,20 @@
               cta replaces "View on GitHub →" at the bottom of the card.
               image is a picture for the top of the card (16:10, e.g. 960x600),
               kept in assets/projects/.
+              soon: true shows the card without a link, with "Link coming soon".
 */
 window.SITE = {
   githubUser: "s-milly",
-  featured: ["music-composer", "shelf-signal", "review-signal", "four-fronts", "pitch-identifier", "super-bowl-defense", "pgh-bridges-bus"],
+  featured: ["music-composer", "shelf-signal", "review-signal", "four-fronts", "pitch-identifier", "super-bowl-defense", "pgh-bridges-bus", "edinboro-art-tour"],
   hide: [],
   projects: [
+    {
+      name: "edinboro-art-tour",
+      title: "Edinboro Self-Guided Art Tour",
+      description: "A mobile-first web app for self-guided tours of ~1,000 artworks across Edinboro's campus, with floor-by-floor maps of a seven-story library. I lead the team; it is still in progress.",
+      language: "PHP",
+      soon: true
+    },
     {
       name: "shelf-signal",
       image: "assets/projects/shelf-signal.webp",
@@ -66,7 +74,7 @@ window.SITE = {
       name: "pitch-identifier",
       image: "assets/projects/pitch-identifier.webp",
       title: "What Pitch Was That?",
-      description: "Names a pitch from its speed, spin and movement. 87.8% accurate on MLB pitchers it never saw and 90.1% on college pitchers.",
+      description: "An ML classifier trained on 1.4M MLB pitches. 87.8% accurate on pitchers it never saw, and it beat TrackMan on 3,331 hand-tagged college pitches (90.1% vs. 78.0%).",
       url: "https://s-milly.github.io/pitch-identifier/",
       language: "Python",
       cta: "Try it →"
