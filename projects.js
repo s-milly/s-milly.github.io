@@ -15,7 +15,7 @@
 */
 window.SITE = {
   githubUser: "s-milly",
-  featured: ["music-composer", "shelf-signal", "review-signal", "four-fronts", "pitch-identifier", "super-bowl-defense", "pgh-bridges-bus", "poke-volley", "edinboro-art-tour"],
+  featured: ["poke-volley", "shelf-signal", "review-signal", "four-fronts", "pitch-identifier", "super-bowl-defense", "pgh-bridges-bus", "music-composer", "edinboro-art-tour"],
   hide: [],
   projects: [
     {
