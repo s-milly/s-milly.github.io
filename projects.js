@@ -15,7 +15,7 @@
 */
 window.SITE = {
   githubUser: "s-milly",
-  featured: ["music-composer", "shelf-signal", "review-signal", "four-fronts", "pitch-identifier", "super-bowl-defense", "pgh-bridges-bus", "edinboro-art-tour"],
+  featured: ["music-composer", "shelf-signal", "review-signal", "four-fronts", "pitch-identifier", "super-bowl-defense", "pgh-bridges-bus", "poke-volley", "edinboro-art-tour"],
   hide: [],
   projects: [
     {
@@ -51,6 +51,15 @@ window.SITE = {
       url: "https://s-milly.github.io/music-composer/",
       language: "Python",
       cta: "Make a song →"
+    },
+    {
+      name: "poke-volley",
+      image: "assets/projects/poke-volley.webp",
+      title: "PokeVolley",
+      description: "Draft a 6v6 volleyball team from all 151 original Pokémon and play it out on a 3D court drawn in plain JavaScript. Includes a Road to Glory career and a Franchise mode where you coach a club.",
+      url: "https://s-milly.github.io/poke-volley/",
+      language: "JavaScript",
+      cta: "Play it →"
     },
     {
       name: "pokemon-safari-zone",
