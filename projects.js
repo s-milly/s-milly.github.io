@@ -56,7 +56,7 @@ window.SITE = {
       name: "poke-volley",
       image: "assets/projects/poke-volley.webp",
       title: "PokeVolley",
-      description: "Draft a 6v6 volleyball team from all 151 original Pokémon and play it out on a 3D court drawn in plain JavaScript. Includes a Road to Glory career and a Franchise mode where you coach a club.",
+      description: "Draft a 6v6 volleyball team from all 151 original Pokémon and play it out in a packed arena. Build one player's career in Road to Glory, or coach a club in Franchise: train players, scout and draft prospects, and make trades.",
       url: "https://s-milly.github.io/poke-volley/",
       language: "JavaScript",
       cta: "Play it →"
