@@ -21,7 +21,7 @@ window.SITE = {
     {
       name: "edinboro-art-tour",
       title: "Edinboro Self-Guided Art Tour",
-      description: "A mobile-first web app for self-guided tours of ~1,000 artworks across Edinboro's campus, with floor-by-floor maps of a seven-story library. I lead the team; it is still in progress.",
+      description: "A mobile-first web app for self-guided tours of ~1,000 artworks across Edinboro's campus, with floor-by-floor maps of a seven-story library. I lead the team.",
       language: "PHP",
       soon: true
     },

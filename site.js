@@ -296,24 +296,37 @@
   const month = d => d ? new Date(d).toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "";
   const pretty = n => n.replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
 
+  // Two letters for the drawn cover a project gets when it has no picture.
+  const initials = t => t.split(/[\s-]+/).filter(w => /^[A-Za-z]/.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join("");
+
   function cardHTML(p) {
     if (p.soon) p = { ...p, cta: p.cta || "Link coming soon", stars: 0, updated: "" };
-    const stats = [
+    const title = p.title || pretty(p.name);
+    const cta = (p.cta || "View on GitHub →").replace(/\s*→\s*$/, "");
+    const arrow = !p.soon;
+    const meta = [
       p.stars ? `<span>★ ${p.stars}</span>` : "",
-      p.updated ? `<span>Updated ${month(p.updated)}</span>` : "",
-      `<span>${esc(p.cta || "View on GitHub →")}</span>`
+      p.updated ? `<span>Updated ${month(p.updated)}</span>` : ""
     ].join("");
     // soon: a project without a public link yet, shown as a plain card that isn't clickable.
     const open = p.soon ? `<div class="card card--soon">` : `<a class="card" href="${esc(p.url)}" target="_blank" rel="noopener" data-pitch>`;
     return `<li>${open}
       <span class="card__stamp" aria-hidden="true">Strike</span>
-      ${p.image ? `<div class="card__shot"><img src="${esc(p.image)}" alt="" width="960" height="600" loading="lazy" decoding="async"></div>` : ""}
+      <div class="card__shot">${p.image
+        ? `<img src="${esc(p.image)}" alt="" width="960" height="600" loading="lazy" decoding="async">`
+        : `<div class="card__cover" aria-hidden="true"><span>${esc(initials(title))}</span></div>`}</div>
       <div class="card__body">
-        ${p.language ? `<div class="card__lang"><i></i>${esc(p.language)}</div>` : ""}
-        <h3>${esc(p.title || pretty(p.name))}</h3>
+        <div class="card__tags">
+          ${p.language ? `<span class="card__lang"><i></i>${esc(p.language)}</span>` : ""}
+          ${p.soon ? `<span class="card__badge">In progress</span>` : ""}
+        </div>
+        <h3>${esc(title)}</h3>
         ${p.description ? `<p>${esc(p.description)}</p>` : ""}
       </div>
-      <div class="card__stats">${stats}</div>
+      <div class="card__foot">
+        <span class="card__meta">${meta}</span>
+        <span class="card__cta">${esc(cta)}${arrow ? `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg>` : ""}</span>
+      </div>
     ${p.soon ? "</div>" : "</a>"}</li>`;
   }
   const emptyHTML = n => Array.from({ length: n }, () => `<li><div class="card card--empty">
@@ -343,8 +356,9 @@
         if (ia !== ib) return (ia < 0 ? 1e3 : ia) - (ib < 0 ? 1e3 : ib);
         return new Date(b.updated || 0) - new Date(a.updated || 0);
       });
-    // An "In the bullpen" card always follows the projects, and fills out the row until there are three.
-    grid.innerHTML = list.map(cardHTML).join("") + emptyHTML(Math.max(1, 3 - list.length));
+    // "In the bullpen" cards only fill gaps in the last row of three (the first card takes two cells on wide screens).
+    const cells = list.length + 1;
+    grid.innerHTML = list.map(cardHTML).join("") + emptyHTML(list.length < 2 ? 3 - list.length : (3 - cells % 3) % 3);
   }
 
   /* ---------------- signature: the pitch ---------------- */
