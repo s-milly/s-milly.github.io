@@ -316,7 +316,7 @@ a { color: inherit; }
   transition: translate .3s var(--ease), box-shadow .3s var(--ease);
 }
 /* picture and the fade over it */
-.card__shot { position: absolute; inset: 0 0 auto; aspect-ratio: 16 / 10; z-index: -1; }
+.card__shot { position: absolute; inset: 0 0 auto; aspect-ratio: 16 / 10; z-index: -1; overflow: hidden; }
 .card__shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: scale .6s var(--ease); }
 .card__shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(24, 32, 44, 0) 45%, rgba(24, 32, 44, .75) 80%, var(--surface-2) 100%); }
 /* thin light edge over the photo so light screenshots keep a boundary */
